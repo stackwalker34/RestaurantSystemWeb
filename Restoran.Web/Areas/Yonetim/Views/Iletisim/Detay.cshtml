@@ -1,0 +1,63 @@
+﻿@model Restoran.EntityLayer.Entities.Iletisim
+@{
+    ViewBag.Title = "Mesaj Detayı";
+    Layout = "~/Areas/Yonetim/Views/Shared/_YonetimLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">✉️ Mesaj Detayı</h5>
+                <span class="badge bg-success">Okundu</span>
+            </div>
+            <div class="card-body">
+
+                <div class="mb-3 pb-3 border-bottom">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-1 text-muted">Gönderen</p>
+                            <strong>@Model.AdSoyad</strong>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1 text-muted">E-posta</p>
+                            <strong>@Model.Email</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-1 text-muted">Konu</p>
+                            <strong>@Model.Konu</strong>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1 text-muted">Gönderim Tarihi</p>
+                            <strong>@Model.GonderimTarihi.ToString("dd.MM.yyyy HH:mm")</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <p class="mb-1 text-muted">Mesaj</p>
+                    <div class="p-3 bg-light rounded">
+                        @Model.Mesaj
+                    </div>
+                </div>
+
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a href="@Url.Action("Index","Iletisim",new{area="Yonetim"})"
+                   class="btn btn-outline-secondary btn-sm">
+                    <i class="fa fa-arrow-left me-1"></i> Geri
+                </a>
+                <a href="@Url.Action("Sil","Iletisim",new{area="Yonetim",id=Model.Id})"
+                   class="btn btn-outline-danger btn-sm"
+                   onclick="return confirm('Mesaj silinsin mi?')">
+                    <i class="fa fa-trash me-1"></i> Sil
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

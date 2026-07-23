@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2FD9EBD6-0505-4A6B-8BFE-7CF5B7ABE46B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Restoran.BusinessLayer</RootNamespace>
+    <AssemblyName>Restoran.BusinessLayer</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Abstract\IHakkimizdaService.cs" />
+    <Compile Include="Abstract\IIletisimService.cs" />
+    <Compile Include="Abstract\IKategoriService.cs" />
+    <Compile Include="Abstract\IKullaniciService.cs" />
+    <Compile Include="Abstract\IOnlineSiparisService.cs" />
+    <Compile Include="Abstract\IRezervasyonService.cs" />
+    <Compile Include="Abstract\ISosyalService.cs" />
+    <Compile Include="Abstract\IUrunService.cs" />
+    <Compile Include="Concrete\HakkimizdaManager.cs" />
+    <Compile Include="Concrete\IletisimManager.cs" />
+    <Compile Include="Concrete\KategoriManager.cs" />
+    <Compile Include="Concrete\KullaniciManager.cs" />
+    <Compile Include="Concrete\OnlineSiparisManager.cs" />
+    <Compile Include="Concrete\RezervasyonManager.cs" />
+    <Compile Include="Concrete\SosyalManager.cs" />
+    <Compile Include="Concrete\UrunManager.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Restoran.DataAccessLayer\Restoran.DataAccessLayer.csproj">
+      <Project>{e5cb3bc4-ddb3-4e87-b1f5-f6559e5443d4}</Project>
+      <Name>Restoran.DataAccessLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Restoran.EntityLayer\Restoran.EntityLayer.csproj">
+      <Project>{92229cb4-7a2d-4a2e-bda2-9fd2dfcbd68e}</Project>
+      <Name>Restoran.EntityLayer</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

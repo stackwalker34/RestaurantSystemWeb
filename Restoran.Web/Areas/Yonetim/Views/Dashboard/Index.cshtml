@@ -1,0 +1,95 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Areas/Yonetim/Views/Shared/_YonetimLayout.cshtml";
+}
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Kategoriler</p>
+                    <h3 class="fw-bold">@ViewBag.KategoriSayisi</h3>
+                </div>
+                <div class="bg-primary text-white rounded p-3">
+                    <i class="fa fa-list fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Ürünler</p>
+                    <h3 class="fw-bold">@ViewBag.UrunSayisi</h3>
+                </div>
+                <div class="bg-success text-white rounded p-3">
+                    <i class="fa fa-cutlery fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Bekleyen Sipariş</p>
+                    <h3 class="fw-bold">@ViewBag.SiparisSayisi</h3>
+                </div>
+                <div class="bg-warning text-white rounded p-3">
+                    <i class="fa fa-shopping-cart fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Okunmamış Mesaj</p>
+                    <h3 class="fw-bold">@ViewBag.MesajSayisi</h3>
+                </div>
+                <div class="bg-danger text-white rounded p-3">
+                    <i class="fa fa-envelope fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">
+                📅 Onay Bekleyen Rezervasyonlar
+            </div>
+            <div class="card-body">
+                <p class="text-muted">@ViewBag.RezervasyonSayisi adet onay bekliyor.</p>
+                <a href="@Url.Action("Index","Rezervasyon",new{area="Yonetim"})"
+                   class="btn btn-sm btn-outline-danger">
+                    Rezervasyonlara Git
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">
+                🛒 Bekleyen Siparişler
+            </div>
+            <div class="card-body">
+                <p class="text-muted">@ViewBag.SiparisSayisi adet sipariş bekliyor.</p>
+                <a href="@Url.Action("Index","OnlineSiparis",new{area="Yonetim"})"
+                   class="btn btn-sm btn-outline-warning">
+                    Siparişlere Git
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,158 @@
+﻿@model Restoran.EntityLayer.Entities.Iletisim
+@{
+    ViewBag.Title = "İletişim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- BAŞLIK -->
+<section style="background: linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+                url('/Images/iletisim-banner.jpg') center/cover no-repeat;
+                padding:80px 0;">
+    <div class="container text-white text-center">
+        <h1 class="fw-bold display-5">İletişim</h1>
+        <p class="lead">Sorularınız için bize ulaşın</p>
+    </div>
+</section>
+
+<!-- İÇERİK -->
+<section class="py-5" style="margin-bottom:0;">
+    <div class="container">
+        <div class="row g-5">
+
+            <!-- FORM -->
+            <div class="col-md-7">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">✉️ Bize Yazın</h5>
+                    </div>
+                    <div class="card-body">
+
+                        @using (Html.BeginForm("Index", "Iletisim", FormMethod.Post))
+                        {
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Ad Soyad</label>
+                                    @Html.TextBoxFor(m => m.AdSoyad,
+                                                  new
+                                                  {
+                                                      @class = "form-control",
+                                                      placeholder = "Adınız Soyadınız"
+                                                  })
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">E-posta</label>
+                                    @Html.TextBoxFor(m => m.Email,
+                                                  new
+                                                  {
+                                                      @class = "form-control",
+                                                      placeholder = "ornek@email.com"
+                                                  })
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Konu</label>
+                                @Html.TextBoxFor(m => m.Konu,
+                                              new
+                                              {
+                                                  @class = "form-control",
+                                                  placeholder = "Mesajınızın konusu"
+                                              })
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Mesaj</label>
+                                @Html.TextAreaFor(m => m.Mesaj,
+                                              new
+                                              {
+                                                  @class = "form-control",
+                                                  rows = "5",
+                                                  placeholder = "Mesajınızı buraya yazın..."
+                                              })
+                            </div>
+
+                            <button type="submit" class="btn btn-danger w-100 py-2">
+                                <i class="fa fa-paper-plane me-2"></i> Gönder
+                            </button>
+                        }
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BİLGİLER -->
+            <div class="col-md-5">
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-4">📌 İletişim Bilgileri</h6>
+
+                        <div class="d-flex gap-3 mb-3">
+                            <div class="bg-danger text-white rounded p-2 text-center"
+                                 style="min-width:42px; height:42px; line-height:26px;">
+                                <i class="fa fa-map-marker"></i>
+                            </div>
+                            <div>
+                                <p class="fw-bold mb-0">Adres</p>
+                                <p class="text-muted mb-0">İstanbul, Türkiye</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 mb-3">
+                            <div class="bg-danger text-white rounded p-2 text-center"
+                                 style="min-width:42px; height:42px; line-height:26px;">
+                                <i class="fa fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="fw-bold mb-0">Telefon</p>
+                                <p class="text-muted mb-0">+90 555 000 00 00</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 mb-3">
+                            <div class="bg-danger text-white rounded p-2 text-center"
+                                 style="min-width:42px; height:42px; line-height:26px;">
+                                <i class="fa fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="fw-bold mb-0">E-posta</p>
+                                <p class="text-muted mb-0">info@restoran.com</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <div class="bg-danger text-white rounded p-2 text-center"
+                                 style="min-width:42px; height:42px; line-height:26px;">
+                                <i class="fa fa-clock-o"></i>
+                            </div>
+                            <div>
+                                <p class="fw-bold mb-0">Çalışma Saatleri</p>
+                                <p class="text-muted mb-0">Her gün 10:00 - 23:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SOSYAL MEDYA -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">📱 Sosyal Medya</h6>
+                        <div class="d-flex gap-2 flex-wrap">
+                            @if (ViewBag.Sosyaller != null)
+                            {
+                                foreach (var s in ViewBag.Sosyaller
+                                    as List<Restoran.EntityLayer.Entities.Sosyal>)
+                                {
+                                    <a href="@s.Url" target="_blank"
+                                       class="btn btn-outline-danger">
+                                        <i class="@s.Ikon me-1"></i> @s.Platform
+                                    </a>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,90 @@
+﻿@model Restoran.EntityLayer.Entities.OnlineSiparis
+@{
+    ViewBag.Title = "Sipariş Detayı";
+    Layout = "~/Areas/Yonetim/Views/Shared/_YonetimLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white">
+                <h6 class="mb-0">👤 Müşteri Bilgileri</h6>
+            </div>
+            <div class="card-body">
+                <p><strong>Ad Soyad:</strong> @Model.AdSoyad</p>
+                <p><strong>Telefon:</strong> @Model.Telefon</p>
+                <p><strong>E-posta:</strong> @Model.Email</p>
+                <p><strong>Adres:</strong> @Model.Adres</p>
+                <p><strong>Sipariş Tarihi:</strong> @Model.SiparisTarihi.ToString("dd.MM.yyyy HH:mm")</p>
+                @if (!string.IsNullOrEmpty(Model.Not))
+                {
+                    <p><strong>Not:</strong> @Model.Not</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">🛒 Sipariş Detayları</h6>
+                @switch (Model.Durum)
+                {
+                    case "Bekliyor":
+                        <span class="badge bg-warning text-dark">Bekliyor</span>
+                        break;
+                    case "Hazirlaniyor":
+                        <span class="badge bg-primary">Hazırlanıyor</span>
+                        break;
+                    case "Yolda":
+                        <span class="badge bg-info">Yolda</span>
+                        break;
+                    case "Teslim Edildi":
+                        <span class="badge bg-success">Teslim Edildi</span>
+                        break;
+                }
+            </div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ürün</th>
+                            <th>Birim Fiyat</th>
+                            <th>Adet</th>
+                            <th>Toplam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.SiparisDetaylari != null)
+                        {
+                            foreach (var detay in Model.SiparisDetaylari)
+                            {
+                                <tr>
+                                    <td>@(detay.Urun != null ? detay.Urun.UrunAdi : "-")</td>
+                                    <td>@detay.BirimFiyat.ToString("C2", new System.Globalization.CultureInfo("tr-TR"))</td>
+                                    <td>@detay.Adet</td>
+                                    <td>@detay.Toplam.ToString("C2", new System.Globalization.CultureInfo("tr-TR"))</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                    <tfoot class="table-light">
+                        <tr>
+                            <td colspan="3" class="text-end fw-bold">Genel Toplam:</td>
+                            <td class="fw-bold text-danger">
+                                @Model.ToplamTutar.ToString("C2",
+                                    new System.Globalization.CultureInfo("tr-TR"))
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="card-footer bg-white">
+                <a href="@Url.Action("Index","OnlineSiparis",new{area="Yonetim"})"
+                   class="btn btn-outline-secondary btn-sm">
+                    <i class="fa fa-arrow-left me-1"></i> Geri
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

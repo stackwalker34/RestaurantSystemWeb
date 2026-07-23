@@ -1,0 +1,87 @@
+﻿@model List<Restoran.EntityLayer.Entities.Rezervasyon>
+@{
+    ViewBag.Title = "Rezervasyon Yönetimi";
+    Layout = "~/Areas/Yonetim/Views/Shared/_YonetimLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">📅 Rezervasyon Listesi</h5>
+        <div>
+            <span class="badge bg-warning text-dark me-2">
+                Bekleyen: @Model.Count(x => !x.Onaylandi)
+            </span>
+            <span class="badge bg-success">
+                Onaylanan: @Model.Count(x => x.Onaylandi)
+            </span>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Ad Soyad</th>
+                    <th>Telefon</th>
+                    <th>E-posta</th>
+                    <th>Kişi Sayısı</th>
+                    <th>Tarih</th>
+                    <th>Not</th>
+                    <th>Durum</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var rezervasyon in Model)
+                {
+                    <tr>
+                        <td>@rezervasyon.Id</td>
+                        <td><strong>@rezervasyon.AdSoyad</strong></td>
+                        <td>@rezervasyon.Telefon</td>
+                        <td>@rezervasyon.Email</td>
+                        <td>@rezervasyon.KisiSayisi kişi</td>
+                        <td>@rezervasyon.RezervasyonTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <small class="text-muted">
+                                @(string.IsNullOrEmpty(rezervasyon.Mesaj) ? "-" : rezervasyon.Mesaj)
+                            </small>
+                        </td>
+                        <td>
+                            @if (rezervasyon.Onaylandi)
+                            {
+                                <span class="badge bg-success">Onaylandı</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Bekliyor</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!rezervasyon.Onaylandi)
+                            {
+                                <a href="@Url.Action("Onayla","Rezervasyon",new{area="Yonetim",id=rezervasyon.Id})"
+                                   class="btn btn-sm btn-success"
+                                   onclick="return confirm('Rezervasyon onaylansın mı?')">
+                                    <i class="fa fa-check"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("Reddet","Rezervasyon",new{area="Yonetim",id=rezervasyon.Id})"
+                                   class="btn btn-sm btn-warning"
+                                   onclick="return confirm('Onay geri alınsın mı?')">
+                                    <i class="fa fa-times"></i>
+                                </a>
+                            }
+                            <a href="@Url.Action("Sil","Rezervasyon",new{area="Yonetim",id=rezervasyon.Id})"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('@rezervasyon.AdSoyad rezervasyonu silinsin mi?')">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

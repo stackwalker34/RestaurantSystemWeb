@@ -1,0 +1,50 @@
+﻿
+@model Restoran.EntityLayer.Entities.Kategori
+@{
+    ViewBag.Title = "Kategori Düzenle";
+    Layout = "~/Areas/Yonetim/Views/Shared/_YonetimLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">✏️ Kategori Düzenle — <span class="text-danger">@Model.KategoriAdi</span></h5>
+            </div>
+            <div class="card-body">
+
+                @using (Html.BeginForm("Duzenle", "Kategori", new { area = "Yonetim" }, FormMethod.Post))
+                {
+                    @Html.HiddenFor(m => m.Id)
+
+                    <div class="mb-3">
+                        <label class="form-label">Kategori Adı</label>
+                        @Html.TextBoxFor(m => m.KategoriAdi, new { @class = "form-control" })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Resim Adı</label>
+                        @Html.TextBoxFor(m => m.KategoriResim, new { @class = "form-control" })
+                        <small class="text-muted">Resmi <strong>Images/Kategori</strong> klasörüne yükleyin</small>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        @Html.CheckBoxFor(m => m.AktifMi, new { @class = "form-check-input" })
+                        <label class="form-check-label">Aktif</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa fa-save me-1"></i> Güncelle
+                        </button>
+                        <a href="@Url.Action("Index","Kategori",new{area="Yonetim"})"
+                           class="btn btn-outline-secondary">
+                            <i class="fa fa-arrow-left me-1"></i> Geri
+                        </a>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

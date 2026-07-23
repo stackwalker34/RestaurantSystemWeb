@@ -1,0 +1,315 @@
+﻿@model List<Restoran.EntityLayer.Entities.Urun>
+@{
+    ViewBag.Title = "Ana Sayfa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- CAROUSEL / HERO -->
+<div id="anaCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#anaCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#anaCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#anaCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/Images/Hakkimizda/hakkimizda.jpg"
+                 loading="lazy"
+                 class="d-block w-100"
+                 style="height:100vh; object-fit:cover; filter:brightness(0.5);"
+                 onerror="this.style.background='#2c3e50'; this.removeAttribute('src')" />
+            <div class="carousel-caption d-flex flex-column justify-content-center"
+                 style="top:0; bottom:0;">
+                <h1 class="display-3 fw-bold">Lezzet Durağınız</h1>
+                <p class="lead mb-4">Geleneksel tarifler, taze malzemeler, unutulmaz anlar.</p>
+                <div>
+                    <a href="@Url.Action("Index","Menu")" class="btn btn-danger btn-lg me-3">
+                        <i class="fa fa-cutlery me-2"></i> Menüyü Gör
+                    </a>
+                    <a href="@Url.Action("Index","Rezervasyon")" class="btn btn-outline-light btn-lg">
+                        <i class="fa fa-calendar me-2"></i> Rezervasyon Yap
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="~/Images/Urun/kunefe.jpg"
+                 loading="lazy"
+                 class="d-block w-100"
+                 style="height:100vh; object-fit:cover; filter:brightness(0.5);"
+                 onerror="this.style.background='#2c3e50'; this.removeAttribute('src')" />
+            <div class="carousel-caption d-flex flex-column justify-content-center"
+                 style="top:0; bottom:0;">
+                <h1 class="display-3 fw-bold">Özel Tatlılar</h1>
+                <p class="lead mb-4">Geleneksel tatlarımızla kendinizi şımartın.</p>
+                <div>
+                    <a href="@Url.Action("Filtrele","Menu", new{id=9})" class="btn btn-danger btn-lg">
+                        <i class="fa fa-cutlery me-2"></i> Tatlılara Bak
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="~/Images/Urun/izgara-somon.jpg"
+                 loading="lazy"
+                 class="d-block w-100"
+                 style="height:100vh; object-fit:cover; filter:brightness(0.5);"
+                 onerror="this.style.background='#2c3e50'; this.removeAttribute('src')" />
+            <div class="carousel-caption d-flex flex-column justify-content-center"
+                 style="top:0; bottom:0;">
+                <h1 class="display-3 fw-bold">Deniz Lezzetleri</h1>
+                <p class="lead mb-4">Taze günlük balık ve deniz ürünlerimiz.</p>
+                <div>
+                    <a href="@Url.Action("Filtrele","Menu", new{id=3})" class="btn btn-danger btn-lg">
+                        <i class="fa fa-cutlery me-2"></i> Deniz Ürünleri
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#anaCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#anaCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- KATEGORİLER -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Kategorilerimiz</h2>
+            <p class="text-muted">Ne yemek istersiniz?</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            @foreach (var kategori in ViewBag.Kategoriler
+                as List<Restoran.EntityLayer.Entities.Kategori>)
+            {
+                <div class="col-md-2 col-4">
+                    <a href="@Url.Action("Filtrele","Menu",new{id=kategori.Id})"
+                       class="text-decoration-none">
+                        <div class="card border-0 shadow-sm text-center p-3 h-100"
+                             style="transition:transform 0.3s; cursor:pointer;"
+                             onmouseover="this.style.transform='translateY(-5px)'"
+                             onmouseout="this.style.transform='translateY(0)'">
+                            <img src="~/Images/Kategori/@kategori.KategoriResim"
+                                 loading="lazy"
+                                 class="rounded-circle mx-auto mb-2"
+                                 width="70" height="70"
+                                 style="object-fit:cover;"
+                                 onerror="this.src='/Content/no-image.png'" />
+                            <small class="fw-bold text-dark">@kategori.KategoriAdi</small>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ÖNE ÇIKAN ÜRÜNLER -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Öne Çıkan Lezzetler</h2>
+            <p class="text-muted">En çok tercih edilenler</p>
+        </div>
+        <div class="row g-4">
+            @foreach (var urun in Model.Take(8))
+            {
+                <div class="col-md-3 col-sm-6">
+                   <div class="card border-0 shadow-sm h-100"
+                        style="cursor:pointer;"
+                        data-id="@urun.Id"
+                        data-adi="@urun.UrunAdi"
+                        data-hikaye="@urun.UrunHikayesi"
+                        data-fiyat="@urun.Fiyat"
+                        data-resim="@urun.UrunResim"
+                        onclick="urunDetayAc(this)">
+                       <!-- SABİT ORAN RESIM -->
+                       <div style="width:100%; padding-top:66%; position:relative; overflow:hidden;">
+                           <img src="~/Images/Urun/@urun.UrunResim"
+                                loading="lazy"
+                                style="position:absolute; top:0; left:0;
+                                        width:100%; height:100%; object-fit:cover;"
+                                onerror="this.src='/Content/no-image.png'" />
+                       </div>
+                       <div class="card-body">
+                           <h6 class="fw-bold">@urun.UrunAdi</h6>
+                           <p class="text-muted small"
+                              style="display:-webkit-box; -webkit-line-clamp:2;
+                                      -webkit-box-orient:vertical; overflow:hidden;">
+                               @urun.UrunAciklama
+                           </p>
+                           <div class="d-flex justify-content-between align-items-center mt-2">
+                               <strong class="text-danger">
+                                   @urun.Fiyat.ToString("C2",
+                                       new System.Globalization.CultureInfo("tr-TR"))
+                               </strong>
+                               <button class="btn btn-sm btn-danger"
+                                       onclick="event.stopPropagation();
+                                                 window.location='@Url.Action("SepeteEkle","Siparis",new{id=urun.Id})'">
+                                   <i class="fa fa-cart-plus"></i>
+                               </button>
+                           </div>
+                       </div>
+                   </div>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a href="@Url.Action("Index","Menu")" class="btn btn-outline-danger btn-lg">
+                Tüm Menüyü Gör
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- HAKKIMIZDA -->
+@{
+    var hakkimizda = ViewBag.Hakkimizda
+        as List<Restoran.EntityLayer.Entities.Hakkimizda>;
+}
+@if (hakkimizda != null && hakkimizda.Count > 0)
+{
+    var h = hakkimizda.First();
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-md-6">
+                    <img src="~/Images/Hakkimizda/@h.Resim"
+                         loading="lazy"
+                         class="img-fluid rounded shadow w-100"
+                         style="max-height:400px; object-fit:cover;"
+                         onerror="this.src='/Content/no-image.png'" />
+                </div>
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-3">@h.Baslik</h2>
+                    <p class="text-muted">@h.Icerik</p>
+                    <a href="@Url.Action("Index","Rezervasyon")"
+                       class="btn btn-danger mt-3">
+                        Rezervasyon Yap
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- REZERVASYON BANNER -->
+<section style="background-color:#e74c3c; padding:60px 0; margin:0;">
+    <div class="container text-center text-white">
+        <h2 class="fw-bold mb-2">Masanızı Ayırtın</h2>
+        <p class="mb-4">Özel günleriniz için yerinizi şimdiden rezerve edin.</p>
+        <a href="@Url.Action("Index","Rezervasyon")"
+           class="btn btn-light btn-lg text-danger fw-bold">
+            <i class="fa fa-calendar me-2"></i> Hemen Rezervasyon Yap
+        </a>
+    </div>
+</section>
+
+<!-- ÜRÜN DETAY MODAL -->
+<div class="modal fade" id="urunModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg" style="border-radius:16px; overflow:hidden;">
+
+            <!-- Kapat Butonu -->
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"
+                    style="position:absolute; top:12px; right:12px;
+                           z-index:10; background-color:white;
+                           border-radius:50%; padding:8px; opacity:1;">
+            </button>
+
+            <div class="row g-0">
+
+                <!-- SOL — Resim -->
+                <div class="col-md-5" style="position:relative;">
+                    <img id="modalResim" src=""
+                         loading="lazy"
+                         class="w-100 h-100"
+                         style="object-fit:cover; min-height:350px;"
+                         onerror="this.src='/Content/no-image.png'" />
+                    <!-- Fiyat etiketi resmin üzerinde -->
+                    <div style="position:absolute; bottom:15px; left:15px;">
+                        <span id="modalFiyat"
+                              class="badge bg-danger"
+                              style="font-size:18px; padding:10px 16px;
+                                     border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.3);">
+                        </span>
+                    </div>
+                </div>
+
+                <!-- SAĞ — Bilgi -->
+                <div class="col-md-7 d-flex flex-column"
+                     style="padding:32px; background:#fff;">
+
+                    <!-- Başlık -->
+                    <h3 id="modalAdi"
+                        class="fw-bold mb-1"
+                        style="color:#1a1a1a; font-size:22px; line-height:1.3;">
+                    </h3>
+
+                    <!-- Ayraç -->
+                    <div style="width:50px; height:3px;
+                                background:#e74c3c; border-radius:2px;
+                                margin:12px 0;">
+                    </div>
+
+                    <!-- Tarihçe -->
+                    <div class="flex-grow-1"
+                         style="overflow-y:auto; max-height:200px;
+                                padding-right:4px;">
+                        <p class="text-muted mb-1"
+                           style="font-size:11px; text-transform:uppercase;
+                                  letter-spacing:1px; font-weight:600;">
+                            Tarihçe
+                        </p>
+                        <p id="modalHikaye"
+                           style="font-size:14px; line-height:1.8;
+                                  color:#555; text-align:justify;">
+                        </p>
+                    </div>
+
+                    <!-- Sepet Butonu -->
+                    <div class="mt-3 pt-3" style="border-top:1px solid #f0f0f0;">
+                        <a id="modalSepetBtn" href="#"
+                           class="btn btn-danger w-100 py-2"
+                           style="border-radius:10px; font-weight:600;
+                                  font-size:15px;">
+                            <i class="fa fa-cart-plus me-2"></i> Sepete Ekle
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+    function urunDetayAc(el) {
+    var id     = el.getAttribute('data-id');
+    var adi    = el.getAttribute('data-adi');
+    var hikaye = el.getAttribute('data-hikaye');
+    var fiyat  = parseFloat(el.getAttribute('data-fiyat'));
+    var resim  = el.getAttribute('data-resim');
+
+    document.getElementById('modalAdi').innerText    = adi;
+    document.getElementById('modalHikaye').innerText = hikaye;
+    document.getElementById('modalFiyat').innerText  = fiyat
+        .toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' });
+    document.getElementById('modalResim').src =
+        '/Images/Urun/' + resim;
+    document.getElementById('modalSepetBtn').href =
+        '@Url.Action("SepeteEkle","Siparis")' + '?id=' + id;
+
+    var modal = new bootstrap.Modal(document.getElementById('urunModal'));
+    modal.show();
+}
+    </script>
+}

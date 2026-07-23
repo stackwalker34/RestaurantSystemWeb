@@ -1,0 +1,358 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4598C225-098B-4AF6-8AD0-5734726579D6}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Restoran.Web</RootNamespace>
+    <AssemblyName>Restoran.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44331</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <WebGreaseLibPath>..\packages\WebGrease.1.5.2\lib</WebGreaseLibPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.4.1.9004, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.5.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="WebGrease, Version=1.5.2.14234, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\font-awesome.css" />
+    <Content Include="Content\font-awesome.min.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Images\Hakkimizda\hakkimizda.jpg" />
+    <Content Include="Images\Kategori\icecek.jpg" />
+    <Content Include="Images\Kategori\salata.jpg" />
+    <Content Include="Images\Kategori\tatli.jpg" />
+    <Content Include="Images\Kategori\tas-firin.jpg" />
+    <Content Include="Images\Kategori\kirmizi-et.jpg" />
+    <Content Include="Images\Kategori\deniz-urunleri.jpg" />
+    <Content Include="Images\Kategori\corba.jpg" />
+    <Content Include="Images\Kategori\vejetaryen.jpg" />
+    <Content Include="Images\Kategori\tavuk.jpg" />
+    <Content Include="Images\Urun\akdeniz-salata.jpg" />
+    <Content Include="Images\Urun\antrikot.jpg" />
+    <Content Include="Images\Urun\avokado-salata.jpg" />
+    <Content Include="Images\Urun\ayran.jpg" />
+    <Content Include="Images\Urun\baklava.jpg" />
+    <Content Include="Images\Urun\bonfile-cdp.jpg" />
+    <Content Include="Images\Urun\dana-kaburga.jpg" />
+    <Content Include="Images\Urun\dana-lokum.jpg" />
+    <Content Include="Images\Urun\domates-corba.jpg" />
+    <Content Include="Images\Urun\ezogelin.jpg" />
+    <Content Include="Images\Urun\general-tso.jpg" />
+    <Content Include="Images\Urun\hellim-salata.jpg" />
+    <Content Include="Images\Urun\ispanak-pide.jpg" />
+    <Content Include="Images\Urun\izgara-somon.jpg" />
+    <Content Include="Images\Urun\karides-guvec.jpg" />
+    <Content Include="Images\Urun\karisik-pide.jpg" />
+    <Content Include="Images\Urun\katmer.jpg" />
+    <Content Include="Images\Urun\kavurma-pide.jpg" />
+    <Content Include="Images\Urun\kazandibi.jpg" />
+    <Content Include="Images\Urun\kekikli-tavuk.jpg" />
+    <Content Include="Images\Urun\kremali-mantartavuk.jpg" />
+    <Content Include="Images\Urun\kunefe.jpg" />
+    <Content Include="Images\Urun\kusbasi-pide.jpg" />
+    <Content Include="Images\Urun\kuzu-incik.jpg" />
+    <Content Include="Images\Urun\lahmacun.jpg" />
+    <Content Include="Images\Urun\levrek-izgara.jpg" />
+    <Content Include="Images\Urun\mantar-corba.jpg" />
+    <Content Include="Images\Urun\mantar-risotto.jpg" />
+    <Content Include="Images\Urun\mercimek.jpg" />
+    <Content Include="Images\Urun\pastirma-pide.jpg" />
+    <Content Include="Images\Urun\peynirli-gnocchi.jpg" />
+    <Content Include="Images\Urun\peynirli-pide.jpg" />
+    <Content Include="Images\Urun\profiterol.jpg" />
+    <Content Include="Images\Urun\ratatouille.jpg" />
+    <Content Include="Images\Urun\sac-kavurma.jpg" />
+    <Content Include="Images\Urun\sebzeli-wok.jpg" />
+    <Content Include="Images\Urun\sezar-salata.jpg" />
+    <Content Include="Images\Urun\soda.jpg" />
+    <Content Include="Images\Urun\sucuk-pide.jpg" />
+    <Content Include="Images\Urun\sutlac.jpg" />
+    <Content Include="Images\Urun\tavuk-sote.jpg" />
+    <Content Include="Images\Urun\tavuklu-salata.jpg" />
+    <Content Include="Images\Urun\tavuksuyu.jpg" />
+    <Content Include="Images\Urun\tereyag-karides.jpg" />
+    <Content Include="Images\Urun\truf-makarna.jpg" />
+    <Content Include="Images\Urun\turk-kahvesi.jpg" />
+    <Content Include="Images\Urun\yumurtali-pide.jpg" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="fonts\fontawesome-webfont.woff2" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="Areas\Yonetim\Views\web.config" />
+    <Content Include="Areas\Yonetim\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Shared\_YonetimLayout.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Dashboard\Index.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Giris\Index.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Urun\Index.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Urun\Ekle.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Urun\Duzenle.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Kategori\Index.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Kategori\Ekle.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Kategori\Duzenle.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Rezervasyon\Index.cshtml" />
+    <Content Include="Areas\Yonetim\Views\OnlineSiparis\Index.cshtml" />
+    <Content Include="Areas\Yonetim\Views\OnlineSiparis\Detay.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Iletisim\Index.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Iletisim\Detay.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Hakkimizda\Index.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Hakkimizda\Ekle.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Hakkimizda\Duzenle.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Sosyal\Index.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Sosyal\Ekle.cshtml" />
+    <Content Include="Areas\Yonetim\Views\Sosyal\Duzenle.cshtml" />
+    <None Include="Scripts\jquery-3.7.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.1.js" />
+    <Content Include="Scripts\jquery-3.7.1.min.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
+    <Content Include="Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Menu\Index.cshtml" />
+    <Content Include="Views\Siparis\Sepet.cshtml" />
+    <Content Include="Views\Siparis\SiparisVer.cshtml" />
+    <Content Include="Views\Siparis\Tesekkurler.cshtml" />
+    <Content Include="Views\Rezervasyon\Index.cshtml" />
+    <Content Include="Views\Rezervasyon\Tesekkurler.cshtml" />
+    <Content Include="Views\Iletisim\Index.cshtml" />
+    <Content Include="Views\Iletisim\Tesekkurler.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Areas\Yonetim\Controllers\DashboardController.cs" />
+    <Compile Include="Areas\Yonetim\Controllers\GirisController.cs" />
+    <Compile Include="Areas\Yonetim\Controllers\HakkimizdaController.cs" />
+    <Compile Include="Areas\Yonetim\Controllers\IletisimController.cs" />
+    <Compile Include="Areas\Yonetim\Controllers\KategoriController.cs" />
+    <Compile Include="Areas\Yonetim\Controllers\OnlineSiparisController.cs" />
+    <Compile Include="Areas\Yonetim\Controllers\RezervasyonController.cs" />
+    <Compile Include="Areas\Yonetim\Controllers\SosyalController.cs" />
+    <Compile Include="Areas\Yonetim\Controllers\UrunController.cs" />
+    <Compile Include="Areas\Yonetim\YonetimAreaRegistration.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\IletisimController.cs" />
+    <Compile Include="Controllers\MenuController.cs" />
+    <Compile Include="Controllers\RezervasyonController.cs" />
+    <Compile Include="Controllers\SiparisController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.1.min.map" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\Yonetim\Data\" />
+    <Folder Include="Areas\Yonetim\Views\İletisim\" />
+    <Folder Include="Models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Restoran.BusinessLayer\Restoran.BusinessLayer.csproj">
+      <Project>{2FD9EBD6-0505-4A6B-8BFE-7CF5B7ABE46B}</Project>
+      <Name>Restoran.BusinessLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Restoran.DataAccessLayer\Restoran.DataAccessLayer.csproj">
+      <Project>{E5CB3BC4-DDB3-4E87-B1F5-F6559E5443D4}</Project>
+      <Name>Restoran.DataAccessLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Restoran.EntityLayer\Restoran.EntityLayer.csproj">
+      <Project>{92229CB4-7A2D-4A2E-BDA2-9FD2DFCBD68E}</Project>
+      <Name>Restoran.EntityLayer</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>64312</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44331/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

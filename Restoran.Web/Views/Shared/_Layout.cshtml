@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    @using System.Web.Optimization
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Restoran</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+    @Styles.Render("~/Content/css")
+    <style>
+
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        section {
+            margin-bottom: 0 !important;
+        }
+
+        .container-fluid, .container {
+            margin-bottom: 0 !important;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Footer beyaz boşluk */
+        footer {
+            margin: 0 !important;
+            padding: 40px 0 20px;
+            background-color: #1a1a1a;
+            color: #aaa;
+        }
+
+        /* Modal üst boşluk — fixed navbar'dan kaynaklanıyor */
+        body.modal-open {
+            padding-right: 0 !important;
+        }
+
+        .modal {
+            padding-top: 0 !important;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: rgba(0,0,0,0.85) !important;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #e74c3c !important;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+
+            .nav-link:hover {
+                color: #e74c3c !important;
+            }
+
+        footer h5 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+            footer a:hover {
+                color: #e74c3c;
+            }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .sosyal-ikon a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: #333;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 6px;
+            transition: background 0.3s;
+        }
+
+            .sosyal-ikon a:hover {
+                background: #e74c3c;
+                color: #fff;
+            }
+    </style>
+</head>
+<body style="margin:0; padding:0; display:flex; flex-direction:column; min-height:100vh;">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index","Home")">
+                🍽️ Restoran
+            </a>
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index","Home")">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index","Menu")">Menü</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index","Rezervasyon")">Rezervasyon</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index","Iletisim")">İletişim</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Sepet","Siparis")">
+                            <i class="fa fa-shopping-cart"></i>
+                            Sepet
+                            @if (Session["Sepet"] != null)
+                            {
+                                var sepet = Session["Sepet"] as List<Restoran.EntityLayer.Entities.SepetItem>;
+                                if (sepet != null && sepet.Count > 0)
+                                {
+                                    <span class="badge bg-danger">@sepet.Count</span>
+                                }
+                            }
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- İÇERİK -->
+    <div style="padding-top:76px; margin:0;">
+        @RenderBody()
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>🍽️ Restoran</h5>
+                    <p>Geleneksel lezzetleri modern dokunuşlarla sunuyoruz. 2010'dan bu yana hizmetinizdeyiz.</p>
+                    <div class="sosyal-ikon mt-3">
+                        @if (ViewBag.Sosyaller != null)
+                        {
+                            foreach (var s in ViewBag.Sosyaller
+                                as List<Restoran.EntityLayer.Entities.Sosyal>)
+                            {
+                                <a href="@s.Url" target="_blank">
+                                    <i class="@s.Ikon"></i>
+                                </a>
+                            }
+                        }
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Hızlı Bağlantılar</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="@Url.Action("Index","Home")">Ana Sayfa</a></li>
+                        <li><a href="@Url.Action("Index","Menu")">Menü</a></li>
+                        <li><a href="@Url.Action("Index","Rezervasyon")">Rezervasyon</a></li>
+                        <li><a href="@Url.Action("Index","Iletisim")">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>İletişim</h5>
+                    <p><i class="fa fa-map-marker me-2 text-danger"></i> İstanbul, Türkiye</p>
+                    <p><i class="fa fa-phone me-2 text-danger"></i> +90 555 000 00 00</p>
+                    <p><i class="fa fa-envelope me-2 text-danger"></i> info@restoran.com</p>
+                    <p><i class="fa fa-clock-o me-2 text-danger"></i> Her gün 10:00 - 23:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© @DateTime.Now.Year Restoran — Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/js")
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

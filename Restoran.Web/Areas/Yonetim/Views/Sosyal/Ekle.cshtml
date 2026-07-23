@@ -1,0 +1,69 @@
+﻿@model Restoran.EntityLayer.Entities.Sosyal
+@{
+    ViewBag.Title = "Yeni Sosyal Medya Ekle";
+    Layout = "~/Areas/Yonetim/Views/Shared/_YonetimLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">➕ Yeni Sosyal Medya Ekle</h5>
+            </div>
+            <div class="card-body">
+
+                @using (Html.BeginForm("Ekle", "Sosyal", new { area = "Yonetim" }, FormMethod.Post))
+                {
+                    <div class="mb-3">
+                        <label class="form-label">Platform</label>
+                        @Html.TextBoxFor(m => m.Platform, new { @class = "form-control", placeholder = "Instagram, Facebook..." })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">URL</label>
+                        @Html.TextBoxFor(m => m.Url, new { @class = "form-control", placeholder = "https://instagram.com/..." })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">FontAwesome İkon</label>
+                        @Html.TextBoxFor(m => m.Ikon, new { @class = "form-control", placeholder = "fab fa-instagram" })
+                        <small class="text-muted">
+                            Örnek ikonlar:
+                            <code>fab fa-instagram</code>,
+                            <code>fab fa-facebook</code>,
+                            <code>fab fa-twitter</code>,
+                            <code>fab fa-youtube</code>
+                        </small>
+                    </div>
+
+                    <div class="mb-3 p-3 bg-light rounded">
+                        <p class="mb-1 text-muted">Önizleme:</p>
+                        <i id="ikonOnizleme" class="fa-2x"></i>
+                        <span id="platformOnizleme" class="ms-2"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fa fa-save me-1"></i> Kaydet
+                        </button>
+                        <a href="@Url.Action("Index","Sosyal",new{area="Yonetim"})"
+                           class="btn btn-outline-secondary">
+                            <i class="fa fa-arrow-left me-1"></i> Geri
+                        </a>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Yazarken ikon önizleme
+    document.getElementById('Ikon').addEventListener('input', function () {
+        document.getElementById('ikonOnizleme').className = this.value + ' fa-2x';
+    });
+    document.getElementById('Platform').addEventListener('input', function () {
+        document.getElementById('platformOnizleme').textContent = this.value;
+    });
+</script>

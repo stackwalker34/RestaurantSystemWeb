@@ -1,0 +1,159 @@
+﻿@model Restoran.EntityLayer.Entities.Rezervasyon
+@{
+    ViewBag.Title = "Rezervasyon";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- BAŞLIK -->
+<section style="background: linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+                url('/Images/rezervasyon-banner.jpg') center/cover no-repeat;
+                padding:80px 0;">
+    <div class="container text-white text-center">
+        <h1 class="fw-bold display-5">Rezervasyon Yap</h1>
+        <p class="lead">Masanızı ayırtın, biz hazırlayalım</p>
+    </div>
+</section>
+
+<!-- FORM -->
+<section class="py-5" style="margin-bottom:0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">📅 Rezervasyon Formu</h5>
+                    </div>
+                    <div class="card-body">
+
+                        @using (Html.BeginForm("Index", "Rezervasyon", FormMethod.Post))
+                        {
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Ad Soyad</label>
+                                    @Html.TextBoxFor(m => m.AdSoyad,
+                                        new
+                                             {
+                                                 @class = "form-control",
+                                              placeholder = "Adınız Soyadınız"
+                                             })
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Telefon</label>
+                                    @Html.TextBoxFor(m => m.Telefon,
+                                        new
+                                             {
+                                                 @class = "form-control",
+                                              placeholder = "05XX XXX XX XX"
+                                             })
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">E-posta</label>
+                                @Html.TextBoxFor(m => m.Email,
+                                    new
+                                         {
+                                             @class = "form-control",
+                                          placeholder = "ornek@email.com"
+                                         })
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Tarih ve Saat</label>
+                                    @Html.TextBoxFor(m => m.RezervasyonTarihi,
+                                        new
+                                             {
+                                                 @class = "form-control",
+                                              type = "datetime-local"
+                                             })
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Kişi Sayısı</label>
+                                    @Html.DropDownListFor(m => m.KisiSayisi,
+                                        new SelectList(new[]
+                                        {
+                                            new { Deger = 1,  Metin = "1 Kişi"  },
+                                            new { Deger = 2,  Metin = "2 Kişi"  },
+                                            new { Deger = 3,  Metin = "3 Kişi"  },
+                                            new { Deger = 4,  Metin = "4 Kişi"  },
+                                            new { Deger = 5,  Metin = "5 Kişi"  },
+                                            new { Deger = 6,  Metin = "6 Kişi"  },
+                                            new { Deger = 8,  Metin = "8 Kişi"  },
+                                            new { Deger = 10, Metin = "10+ Kişi" }
+                                        },
+                                        "Deger", "Metin"),
+                                        "-- Kişi Sayısı --",
+                                        new { @class = "form-select" })
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Notunuz (İsteğe bağlı)</label>
+                                @Html.TextAreaFor(m => m.Mesaj,
+                                    new
+                                         {
+                                             @class = "form-control",
+                                             rows = "3",
+                                          placeholder = "Özel istekleriniz, doğum günü vs..."
+                                         })
+                            </div>
+
+                            <button type="submit" class="btn btn-danger w-100 py-2">
+                                <i class="fa fa-calendar-check-o me-2"></i>
+                                Rezervasyon Yap
+                            </button>
+                        }
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BİLGİ KUTUSU -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">⏰ Çalışma Saatleri</h6>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Pazartesi - Cuma</span>
+                            <span>10:00 - 23:00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Cumartesi</span>
+                            <span>10:00 - 00:00</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Pazar</span>
+                            <span>11:00 - 22:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">📍 Adres</h6>
+                        <p class="text-muted mb-0">
+                            <i class="fa fa-map-marker text-danger me-2"></i>
+                            İstanbul, Türkiye
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">📞 İletişim</h6>
+                        <p class="mb-1">
+                            <i class="fa fa-phone text-danger me-2"></i>
+                            +90 555 000 00 00
+                        </p>
+                        <p class="mb-0">
+                            <i class="fa fa-envelope text-danger me-2"></i>
+                            info@restoran.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

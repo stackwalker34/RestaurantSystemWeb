@@ -1,0 +1,133 @@
+﻿@model List<Restoran.EntityLayer.Entities.SepetItem>
+@{
+    ViewBag.Title = "Sepetim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section style="background:#f8f9fa; padding:40px 0;">
+    <div class="container">
+        <h2 class="fw-bold mb-1">🛒 Sepetim</h2>
+        <p class="text-muted">Siparişinizi gözden geçirin</p>
+    </div>
+</section>
+
+<section class="py-5" style="margin-bottom:0;">
+    <div class="container">
+
+        @if (Model.Count == 0)
+        {
+            <div class="text-center py-5">
+                <i class="fa fa-shopping-cart fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">Sepetiniz boş.</h4>
+                <a href="@Url.Action("Index","Menu")"
+                   class="btn btn-danger mt-3">Menüye Git</a>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <!-- SEPET LİSTESİ -->
+                <div class="col-md-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <table class="table mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Ürün</th>
+                                        <th>Fiyat</th>
+                                        <th>Adet</th>
+                                        <th>Toplam</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <img src="~/Images/Urun/@item.UrunResim"
+                                                         width="50" height="50"
+                                                         style="object-fit:cover; border-radius:6px;"
+                                                         onerror="this.src='/Content/no-image.png'" />
+                                                    <strong>@item.UrunAdi</strong>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @item.Fiyat.ToString("C2",
+                                                    new System.Globalization.CultureInfo("tr-TR"))
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-1">
+                                                    <a href="@Url.Action("AdetGuncelle","Siparis",
+                                                               new{id=item.UrunId, adet=item.Adet-1})"
+                                                       class="btn btn-sm btn-outline-secondary">-</a>
+                                                    <span class="px-2">@item.Adet</span>
+                                                    <a href="@Url.Action("AdetGuncelle","Siparis",
+                                                               new{id=item.UrunId, adet=item.Adet+1})"
+                                                       class="btn btn-sm btn-outline-secondary">+</a>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <strong class="text-danger">
+                                                    @item.Toplam.ToString("C2",
+                                                        new System.Globalization.CultureInfo("tr-TR"))
+                                                </strong>
+                                            </td>
+                                            <td>
+                                                <a href="@Url.Action("SepettenCikar","Siparis",
+                                                           new{id=item.UrunId})"
+                                                   class="btn btn-sm btn-outline-danger"
+                                                   onclick="return confirm('Ürün sepetten çıkarılsın mı?')">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <a href="@Url.Action("Index","Menu")"
+                       class="btn btn-outline-secondary mt-3">
+                        <i class="fa fa-arrow-left me-1"></i> Alışverişe Devam
+                    </a>
+                </div>
+
+                <!-- ÖZET -->
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white fw-bold">Sipariş Özeti</div>
+                        <div class="card-body">
+                            @{
+                                decimal araToplam = 0;
+                                foreach (var item in Model) { araToplam += item.Toplam; }
+                            }
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Ara Toplam</span>
+                                <span>@araToplam.ToString("C2", new System.Globalization.CultureInfo("tr-TR"))</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted">Teslimat</span>
+                                <span class="text-success">Ücretsiz</span>
+                            </div>
+                            <hr />
+                            <div class="d-flex justify-content-between fw-bold mb-3">
+                                <span>Toplam</span>
+                                <span class="text-danger fs-5">
+                                    @araToplam.ToString("C2",
+                                        new System.Globalization.CultureInfo("tr-TR"))
+                                </span>
+                            </div>
+                            <a href="@Url.Action("SiparisVer","Siparis")"
+                               class="btn btn-danger w-100">
+                                <i class="fa fa-check me-1"></i> Siparişi Tamamla
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</section>

@@ -1,0 +1,64 @@
+﻿@model List<Restoran.EntityLayer.Entities.Kategori>
+@{
+    ViewBag.Title = "Kategori Yönetimi";
+    Layout = "~/Areas/Yonetim/Views/Shared/_YonetimLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">📋 Kategori Listesi</h5>
+        <a href="@Url.Action("Ekle","Kategori",new{area="Yonetim"})"
+           class="btn btn-danger btn-sm">
+            <i class="fa fa-plus me-1"></i> Yeni Kategori
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Resim</th>
+                    <th>Kategori Adı</th>
+                    <th>Durum</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var kategori in Model)
+                {
+                    <tr>
+                        <td>@kategori.Id</td>
+                        <td>
+                            <img src="~/Images/Kategori/@kategori.KategoriResim"
+                                 width="50" height="50"
+                                 style="object-fit:cover; border-radius:6px;"
+                                 onerror="this.src='/Content/no-image.png'" />
+                        </td>
+                        <td><strong>@kategori.KategoriAdi</strong></td>
+                        <td>
+                            @if (kategori.AktifMi)
+                            {
+                                <span class="badge bg-success">Aktif</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Pasif</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Duzenle","Kategori",new{area="Yonetim",id=kategori.Id})"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="@Url.Action("Sil","Kategori",new{area="Yonetim",id=kategori.Id})"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('@kategori.KategoriAdi silinsin mi?')">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

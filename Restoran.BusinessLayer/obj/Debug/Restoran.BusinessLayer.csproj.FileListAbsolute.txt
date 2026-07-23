@@ -1,0 +1,14 @@
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\bin\Debug\Restoran.BusinessLayer.dll
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\bin\Debug\Restoran.BusinessLayer.pdb
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\bin\Debug\Restoran.DataAccessLayer.dll
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\bin\Debug\Restoran.EntityLayer.dll
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\bin\Debug\EntityFramework.dll
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\bin\Debug\Restoran.DataAccessLayer.pdb
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\bin\Debug\Restoran.DataAccessLayer.dll.config
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\bin\Debug\Restoran.EntityLayer.pdb
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\bin\Debug\EntityFramework.xml
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\obj\Debug\Restoran.BusinessLayer.csproj.AssemblyReference.cache
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\obj\Debug\Restoran.BusinessLayer.csproj.CoreCompileInputs.cache
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\obj\Debug\Restoran.845F7E7E.Up2Date
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\obj\Debug\Restoran.BusinessLayer.dll
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.BusinessLayer\obj\Debug\Restoran.BusinessLayer.pdb

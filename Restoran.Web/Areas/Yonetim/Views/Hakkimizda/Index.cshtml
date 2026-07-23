@@ -1,0 +1,61 @@
+﻿@model List<Restoran.EntityLayer.Entities.Hakkimizda>
+@{
+    ViewBag.Title = "Hakkımızda Yönetimi";
+    Layout = "~/Areas/Yonetim/Views/Shared/_YonetimLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">ℹ️ Hakkımızda İçerikleri</h5>
+        <a href="@Url.Action("Ekle","Hakkimizda",new{area="Yonetim"})"
+           class="btn btn-danger btn-sm">
+            <i class="fa fa-plus me-1"></i> Yeni İçerik
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Resim</th>
+                    <th>Başlık</th>
+                    <th>İçerik</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>
+                            <img src="~/Images/Hakkimizda/@item.Resim"
+                                 width="60" height="45"
+                                 style="object-fit:cover; border-radius:6px;"
+                                 onerror="this.src='/Content/no-image.png'" />
+                        </td>
+                        <td><strong>@item.Baslik</strong></td>
+                        <td>
+                            <small class="text-muted">
+                                @(item.Icerik.Length > 80
+                                    ? item.Icerik.Substring(0, 80) + "..."
+                                    : item.Icerik)
+                            </small>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Duzenle","Hakkimizda",new{area="Yonetim",id=item.Id})"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="@Url.Action("Sil","Hakkimizda",new{area="Yonetim",id=item.Id})"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('@item.Baslik silinsin mi?')">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

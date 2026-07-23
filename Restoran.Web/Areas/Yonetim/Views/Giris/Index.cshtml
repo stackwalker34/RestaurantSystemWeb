@@ -1,0 +1,54 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Yönetim Girişi</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .giris-kutu {
+            background: #fff;
+            border-radius: 10px;
+            padding: 40px;
+            width: 380px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="giris-kutu">
+        <h4 class="text-center mb-1">🍽️ Restoran</h4>
+        <p class="text-center text-muted mb-4">Yönetim Paneli</p>
+
+        @if (ViewBag.Hata != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Hata</div>
+        }
+
+        @using (Html.BeginForm("GirisYap", "Giris", new { area = "Yonetim" }, FormMethod.Post))
+        {
+            <div class="mb-3">
+                <label class="form-label">Kullanıcı Adı</label>
+                <input type="text" name="kullaniciAdi" class="form-control" placeholder="admin" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Şifre</label>
+                <input type="password" name="sifre" class="form-control" placeholder="••••" />
+            </div>
+            <button type="submit" class="btn btn-danger w-100">Giriş Yap</button>
+        }
+    </div>
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</body>
+</html>

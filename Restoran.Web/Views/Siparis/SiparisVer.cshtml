@@ -1,0 +1,74 @@
+﻿@model Restoran.EntityLayer.Entities.OnlineSiparis
+@{
+    ViewBag.Title = "Sipariş Ver";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section style="background:#f8f9fa; padding:40px 0;">
+    <div class="container">
+        <h2 class="fw-bold mb-1">📦 Teslimat Bilgileri</h2>
+        <p class="text-muted">Siparişinizin teslim edileceği bilgileri girin</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+
+                        @using (Html.BeginForm("SiparisVer", "Siparis", FormMethod.Post))
+                        {
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Ad Soyad</label>
+                                    @Html.TextBoxFor(m => m.AdSoyad,
+                                        new { @class = "form-control", placeholder = "Ad Soyad" })
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Telefon</label>
+                                    @Html.TextBoxFor(m => m.Telefon,
+                                        new { @class = "form-control", placeholder = "05XX XXX XX XX" })
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">E-posta</label>
+                                @Html.TextBoxFor(m => m.Email,
+                                    new { @class = "form-control", placeholder = "ornek@email.com" })
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Teslimat Adresi</label>
+                                @Html.TextAreaFor(m => m.Adres,
+                                    new
+                                         {
+                                             @class = "form-control",
+                                             rows = "3",
+                                          placeholder = "Adresinizi girin"
+                                         })
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Sipariş Notu (İsteğe bağlı)</label>
+                                @Html.TextAreaFor(m => m.Not,
+                                    new
+                                         {
+                                             @class = "form-control",
+                                             rows = "2",
+                                          placeholder = "Özel istekleriniz..."
+                                         })
+                            </div>
+
+                            <button type="submit" class="btn btn-danger w-100">
+                                <i class="fa fa-check me-1"></i> Siparişi Onayla
+                            </button>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

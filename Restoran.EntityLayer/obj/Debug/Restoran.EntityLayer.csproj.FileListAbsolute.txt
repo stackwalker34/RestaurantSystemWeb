@@ -1,0 +1,6 @@
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.EntityLayer\bin\Debug\Restoran.EntityLayer.dll
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.EntityLayer\bin\Debug\Restoran.EntityLayer.pdb
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.EntityLayer\obj\Debug\Restoran.EntityLayer.csproj.AssemblyReference.cache
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.EntityLayer\obj\Debug\Restoran.EntityLayer.csproj.CoreCompileInputs.cache
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.EntityLayer\obj\Debug\Restoran.EntityLayer.dll
+C:\Users\yunus\Desktop\Masaüstü\Mission Mezuniyet\Görsel 3\Çalışmalar\Hafta-11\YunusMustafaToy.RestoranSite\Restoran.EntityLayer\obj\Debug\Restoran.EntityLayer.pdb

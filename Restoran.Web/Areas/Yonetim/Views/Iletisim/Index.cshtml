@@ -1,0 +1,76 @@
+﻿@model List<Restoran.EntityLayer.Entities.Iletisim>
+@{
+    ViewBag.Title = "Mesaj Yönetimi";
+    Layout = "~/Areas/Yonetim/Views/Shared/_YonetimLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">✉️ Mesaj Listesi</h5>
+        <div>
+            <span class="badge bg-danger me-1">
+                Okunmamış: @Model.Count(x => !x.Okundu)
+            </span>
+            <span class="badge bg-success">
+                Okunmuş: @Model.Count(x => x.Okundu)
+            </span>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Ad Soyad</th>
+                    <th>E-posta</th>
+                    <th>Konu</th>
+                    <th>Tarih</th>
+                    <th>Durum</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var mesaj in Model)
+                {
+                    <tr class="@(!mesaj.Okundu ? "table-warning" : "")">
+                        <td>@mesaj.Id</td>
+                        <td>
+                            @if (!mesaj.Okundu)
+                            {
+                                <strong>@mesaj.AdSoyad</strong>
+                            }
+                            else
+                            {
+                                @mesaj.AdSoyad
+                            }
+                        </td>
+                        <td>@mesaj.Email</td>
+                        <td>@mesaj.Konu</td>
+                        <td>@mesaj.GonderimTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            @if (!mesaj.Okundu)
+                            {
+                                <span class="badge bg-danger">Okunmadı</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Okundu</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Detay","Iletisim",new{area="Yonetim",id=mesaj.Id})"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="fa fa-eye"></i>
+                            </a>
+                            <a href="@Url.Action("Sil","Iletisim",new{area="Yonetim",id=mesaj.Id})"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Mesaj silinsin mi?')">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

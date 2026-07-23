@@ -1,0 +1,56 @@
+﻿@model List<Restoran.EntityLayer.Entities.Sosyal>
+@{
+    ViewBag.Title = "Sosyal Medya Yönetimi";
+    Layout = "~/Areas/Yonetim/Views/Shared/_YonetimLayout.cshtml";
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">📱 Sosyal Medya Hesapları</h5>
+        <a href="@Url.Action("Ekle","Sosyal",new{area="Yonetim"})"
+           class="btn btn-danger btn-sm">
+            <i class="fa fa-plus me-1"></i> Yeni Ekle
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>İkon</th>
+                    <th>Platform</th>
+                    <th>URL</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sosyal in Model)
+                {
+                    <tr>
+                        <td>@sosyal.Id</td>
+                        <td>
+                            <i class="@sosyal.Ikon fa-2x"></i>
+                        </td>
+                        <td><strong>@sosyal.Platform</strong></td>
+                        <td>
+                            <a href="@sosyal.Url" target="_blank" class="text-muted">
+                                @sosyal.Url
+                            </a>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Duzenle","Sosyal",new{area="Yonetim",id=sosyal.Id})"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="@Url.Action("Sil","Sosyal",new{area="Yonetim",id=sosyal.Id})"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('@sosyal.Platform silinsin mi?')">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
